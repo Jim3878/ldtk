@@ -31,6 +31,7 @@ enum CompoundSubFieldKind {
 	CF_String;
 	CF_Float;
 	CF_Int;
+	CF_Tile;
 }
 
 typedef CompoundSubFieldDef = {
@@ -39,6 +40,7 @@ typedef CompoundSubFieldDef = {
 	var enumDefUid : Null<Int>; // only used when kind==CF_Enum
 	var floatDefault : Null<Float>; // only used when kind==CF_Float
 	var intDefault : Null<Int>; // only used when kind==CF_Int
+	var tilesetUid : Null<Int>; // only used when kind==CF_Tile
 }
 
 typedef TilesetSelection = {

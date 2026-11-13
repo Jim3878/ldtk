@@ -196,6 +196,7 @@ class FieldDef {
 				case "CF_String": CF_String;
 				case "CF_Float": CF_Float;
 				case "CF_Int": CF_Int;
+				case "CF_Tile": CF_Tile;
 				case _: CF_Bool;
 			}
 			out.push({
@@ -204,6 +205,7 @@ class FieldDef {
 				enumDefUid: e.enumDefUid==null ? null : Std.int(e.enumDefUid),
 				floatDefault: e.floatDefault==null ? null : (e.floatDefault:Float),
 				intDefault: e.intDefault==null ? null : Std.int(e.intDefault),
+				tilesetUid: e.tilesetUid==null ? null : Std.int(e.tilesetUid),
 			});
 		}
 		return out;
@@ -219,6 +221,7 @@ class FieldDef {
 			enumDefUid: sf.enumDefUid,
 			floatDefault: sf.floatDefault,
 			intDefault: sf.intDefault,
+			tilesetUid: sf.tilesetUid,
 		});
 	}
 

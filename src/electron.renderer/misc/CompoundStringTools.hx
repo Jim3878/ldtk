@@ -2,7 +2,7 @@ package misc;
 
 import data.DataTypes;
 
-// Pure string helpers for the "String + hidden Bool/Enum/String/Float/Int sub-fields" compound
+// Pure string helpers for the "String + hidden Bool/Enum/String/Float/Int/Tile sub-fields" compound
 // encoding used by F_String fields that have FieldDef.compoundSubFields set.
 // Format: "primary?key=value&key2=value2" (first "?" splits primary from params).
 class CompoundStringTools {
@@ -53,10 +53,40 @@ class CompoundStringTools {
 				case CF_Float, CF_Int:
 					if( v!=null && v.length>0 )
 						parts.push( sf.key+"="+v );
+
+				case CF_Tile:
+					// Not url-encoded: the value only holds an identifier, digits and commas
+					if( v!=null && v.length>0 )
+						parts.push( sf.key+"="+v );
 			}
 		}
 
 		return parts.length==0 ? primary : primary+"?"+parts.join("&");
+	}
+
+	// CF_Tile value format: "TilesetIdentifier,x,y,w,h" (pixel rect in the tileset image)
+	public static function buildTileParam(td:data.def.TilesetDef, r:ldtk.Json.TilesetRect) : String {
+		return '${td.identifier},${r.x},${r.y},${r.w},${r.h}';
+	}
+
+	public static function parseTileParam(v:Null<String>, tilesetUid:Int) : Null<ldtk.Json.TilesetRect> {
+		if( v==null )
+			return null;
+
+		// Read the rect from the end, so the identifier part is never misread
+		var parts = v.split(",");
+		if( parts.length<5 )
+			return null;
+
+		var n = parts.length;
+		var x = Std.parseInt(parts[n-4]);
+		var y = Std.parseInt(parts[n-3]);
+		var w = Std.parseInt(parts[n-2]);
+		var h = Std.parseInt(parts[n-1]);
+		if( x==null || y==null || w==null || h==null )
+			return null;
+
+		return { tilesetUid:tilesetUid, x:x, y:y, w:w, h:h };
 	}
 
 }

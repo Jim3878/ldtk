@@ -390,6 +390,23 @@ class FieldInstancesForm {
 									if( v==null ) params.remove(sf.key); else params.set(sf.key, Std.string(v));
 									applyRaw( CompoundStringTools.buildRaw(input.val(), fi.def.compoundSubFields, params) );
 								});
+
+							case CF_Tile:
+								var td = sf.tilesetUid==null ? null : project.defs.getTilesetDef(sf.tilesetUid);
+								if( td==null || !td.isAtlasLoaded() )
+									new J('<span class="warning">Invalid tileset</span>').appendTo(jRow);
+								else {
+									var jTileWrap = new J('<span class="tileWrap"/>');
+									jTileWrap.appendTo(jRow);
+									jTileWrap.toggleClass("usingDefault", isDefault);
+									var cur = CompoundStringTools.parseTileParam( currentParams().get(sf.key), td.uid );
+									var jPicker = JsTools.createTileRectPicker(td.uid, cur, (r)->{
+										var params = currentParams();
+										if( r==null ) params.remove(sf.key); else params.set(sf.key, CompoundStringTools.buildTileParam(td, r));
+										applyRaw( CompoundStringTools.buildRaw(input.val(), fi.def.compoundSubFields, params) );
+									});
+									jPicker.appendTo(jTileWrap);
+								}
 						}
 
 						// Same "Reset to default" icon button used for regular fields

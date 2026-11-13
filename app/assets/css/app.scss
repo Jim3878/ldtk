@@ -7393,6 +7393,21 @@ dl.form.fieldInstanceEditor {
 				}
 			}
 
+			// CF_Tile: tile preview canvas, striped like the other inputs when still at default
+			span.tileWrap {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-width: 40px;
+				min-height: 24px;
+				box-sizing: border-box;
+				&.usingDefault {
+					border: 1px dashed $bgLight;
+					background-color: $bgMed;
+					background-image: url("../img/stripes.png");
+				}
+			}
+
 			// Dim the whole row's label too when still at default, on top of the input's own stripes
 			&.isDefault:not(:hover) label {
 				opacity: 0.5;
@@ -7745,6 +7760,18 @@ dl.form.fieldInstanceEditor {
 				&.hasCompound {
 					overflow: visible;
 					flex-wrap: wrap;
+
+					// width:100% would make the primary input (or its "Default" placeholder) fill a whole
+					// wrapped line, pushing the toggle/remove buttons below it. Let it grow instead.
+					>input[type=text], >a.usingDefault {
+						flex: 1 1 0;
+						width: auto;
+						min-width: 0;
+					}
+					// Sub-fields always go on their own line, after the toggle/remove buttons
+					>div.compoundSubFields {
+						order: 1;
+					}
 				}
 
 				span:not([class]) {
