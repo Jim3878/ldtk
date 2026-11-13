@@ -101,7 +101,7 @@ class EntityRender extends dn.Process {
 	}
 
 
-	public static function renderCore(?ei:data.inst.EntityInstance, ?ed:data.def.EntityDef, ?ld:data.def.LayerDef) : CoreRender {
+	public static function renderCore(?ei:data.inst.EntityInstance, ?ed:data.def.EntityDef, ?ld:data.def.LayerDef, ?forcedZoomScale:Float) : CoreRender {
 		if( ei==null && ed==null )
 			throw "Need at least 1 parameter";
 
@@ -122,7 +122,7 @@ class EntityRender extends dn.Process {
 		g.x = Std.int( -w*ed.pivotX + (ld!=null ? ld.pxOffsetX : 0) );
 		g.y = Std.int( -h*ed.pivotY + (ld!=null ? ld.pxOffsetY : 0) );
 
-		var zoomScale = 1 / Editor.ME.camera.adjustedZoom;
+		var zoomScale = forcedZoomScale!=null ? forcedZoomScale : 1 / Editor.ME.camera.adjustedZoom; // forced for off-screen renders
 
 		// Render a tile
 		function _renderTile(rect:ldtk.Json.TilesetRect, mode:ldtk.Json.EntityTileRenderMode) {

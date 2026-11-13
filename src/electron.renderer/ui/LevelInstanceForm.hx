@@ -31,6 +31,12 @@ class LevelInstanceForm {
 			new ui.modal.panel.EditLevelFieldDefs();
 		});
 
+		// Export current level to PNG
+		jWrapper.find(".exportPng").click( (_)->{
+			if( level!=null )
+				new ui.modal.dialog.ExportLevelPng(level);
+		});
+
 		// Field instance form
 		fieldsForm = new FieldInstancesForm();
 		jWrapper.find("#levelCustomFields").replaceWith( fieldsForm.jWrapper );

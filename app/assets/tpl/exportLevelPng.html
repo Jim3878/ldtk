@@ -1,0 +1,40 @@
+<h2 class="title">Export level to PNG</h2>
+
+<p class="size"></p>
+
+<dl class="form">
+	<dt>
+		<label>Layers</label>
+		<div class="info">Layers to draw in the image. The default selection matches the layers currently visible in the editor.</div>
+	</dt>
+	<dd class="layers">
+		<div class="quickSelect">
+			<a class="selectAll">Select all</a>
+			<span>/</span>
+			<a class="selectNone">None</a>
+		</div>
+		<ul class="layerList"></ul>
+	</dd>
+
+	<dt>
+		<label for="exportPngBg">Background</label>
+	</dt>
+	<dd>
+		<input type="checkbox" id="exportPngBg"/>
+		<label for="exportPngBg">Include background (transparent if disabled)</label>
+	</dd>
+
+	<dt>
+		<label for="exportPngGrid">Grid</label>
+	</dt>
+	<dd>
+		<input type="checkbox" id="exportPngGrid"/>
+		<label for="exportPngGrid">Draw grid lines</label>
+		<select id="exportPngGridSize"></select>
+	</dd>
+</dl>
+
+<div class="buttons">
+	<button class="confirm">Export...</button>
+	<button class="cancel">Cancel</button>
+</div>
