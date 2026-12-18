@@ -421,6 +421,23 @@ class FieldInstancesForm {
 						}
 					}
 
+					// Parameters found in the value but not declared as sub-fields: shown as they are, with a way to remove them
+					for( k in CompoundStringTools.getUnknownKeys(fi.def.compoundSubFields, currentParams()) ) {
+						var jRow = new J('<div class="row"/>');
+						jRow.appendTo(jSub);
+						new J('<label/>').text(k).appendTo(jRow);
+						var jWarn = new J('<span class="warning"/>');
+						jWarn.text( L.t._("Unknown parameter: ::v::", { v:currentParams().get(k) }) );
+						jWarn.appendTo(jRow);
+						var jRemove = new J('<button class="transparent reset"> <span class="icon reset"></span> </button>');
+						jRemove.appendTo(jRow);
+						jRemove.click( (ev)-> {
+							var params = currentParams();
+							params.remove(k);
+							applyRaw( CompoundStringTools.buildRaw(input.val(), fi.def.compoundSubFields, params) );
+						});
+					}
+
 					var hasHiddenData = false;
 					for( k in currentParams().keys() ) {
 						hasHiddenData = true;

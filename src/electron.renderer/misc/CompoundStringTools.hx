@@ -61,7 +61,21 @@ class CompoundStringTools {
 			}
 		}
 
+		// Keys that aren't declared as sub-fields (typo, sub-field removed/renamed, value written by
+		// another tool) are kept as they are, instead of being silently dropped on the next edit.
+		for( k in getUnknownKeys(subFields, values) )
+			parts.push( StringTools.urlEncode(k) + "=" + StringTools.replace( StringTools.urlEncode(values.get(k)), "%2C", "," ) );
+
 		return parts.length==0 ? primary : primary+"?"+parts.join("&");
+	}
+
+	public static function getUnknownKeys(subFields:Array<CompoundSubFieldDef>, values:Map<String,String>) : Array<String> {
+		var out = [];
+		for( k in values.keys() )
+			if( !Lambda.exists(subFields, sf->sf.key==k) )
+				out.push(k);
+		out.sort( (a,b)->Reflect.compare(a,b) );
+		return out;
 	}
 
 	// CF_Tile value format: "TilesetIdentifier,x,y,w,h" (pixel rect in the tileset image)

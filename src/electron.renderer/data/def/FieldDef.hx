@@ -197,7 +197,8 @@ class FieldDef {
 				case "CF_Float": CF_Float;
 				case "CF_Int": CF_Int;
 				case "CF_Tile": CF_Tile;
-				case _: CF_Bool;
+				case "CF_Bool": CF_Bool;
+				case _: CF_String; // unknown kind (project saved by a newer version): plain text keeps any value intact
 			}
 			out.push({
 				key: Std.string(e.key),
