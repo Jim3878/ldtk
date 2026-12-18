@@ -32,7 +32,7 @@ jobs:
       - run: haxelib git castle https://github.com/ncannasse/castle
       - run: haxelib git heaps https://github.com/deepnight/heaps.git
       - run: haxelib git hxnodejs https://github.com/HaxeFoundation/hxnodejs.git
-      - run: haxelib git electron https://github.com/tong/hxelectron.git
+      - run: haxelib git electron https://github.com/deepnight/hxelectron.git e39a3623fa68382139a53cbf347d657d51c31b67
       - run: haxelib git heaps-aseprite https://github.com/AustinEast/heaps-aseprite.git
       - run: haxelib git ldtk-haxe-api https://github.com/deepnight/ldtk-haxe-api.git --always
       - run: haxelib git deepnightLibs https://github.com/deepnight/deepnightLibs.git --always
