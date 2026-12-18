@@ -1,6 +1,6 @@
 {
 	"name": "ldtk",
-	"version": "1.5.9",
+	"version": "1.5.10",
 	"main": "assets/main.js",
 	"productName": "LDtk",
 	"author": "Sebastien Benard",
